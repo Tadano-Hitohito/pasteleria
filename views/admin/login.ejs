@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= title %> | Pequeña Gatita</title>
+  <link rel="icon" href="/images/bochiicon.jpg" type="image/jpeg" />
+  <link rel="stylesheet" href="/stylesheets/style.css" />
+</head>
+<body class="admin-login-page">
+  <main class="login-layout">
+    <section class="login-art" aria-label="Pastel artesanal de Pequeña Gatita">
+      <a class="login-brand" href="/"><img class="brand-mark-image" src="/images/pgnew.jpg" alt="Pequeña Gatita" /><span>Pequeña <strong>Gatita</strong></span></a>
+      <div class="login-decorations" aria-hidden="true"><span class="login-decor login-decor-leaf login-decor-one">❧</span><span class="login-decor login-decor-leaf login-decor-two">❧</span><span class="login-decor login-decor-spark login-decor-three">✦</span><span class="login-decor login-decor-spark login-decor-four">✧</span><span class="login-decor login-decor-pastry login-decor-seven">🍰</span><span class="login-decor login-decor-pastry login-decor-eight">🧁</span><span class="login-decor login-decor-pastry login-decor-nine">♨</span><span class="login-decor login-decor-spark login-decor-ten">✦</span><span class="login-decor login-decor-dot login-decor-five"></span><span class="login-decor login-decor-dot login-decor-six"></span><span class="login-decor login-decor-dot login-decor-eleven"></span><span class="login-decor login-decor-dot login-decor-twelve"></span></div>
+      <div class="login-art-copy"><p class="eyebrow"><span></span> Panel privado</p><h1>Todo lo dulce,<br /><em>bajo control.</em></h1><p>Administra tus pasteles, materiales y ventas desde un solo lugar.</p></div>
+      <div class="login-cake"></div>
+    </section>
+    <section class="login-card-wrap">
+      <div class="login-card">
+        <a class="back-link" href="/">← Volver al inicio</a>
+        <p class="eyebrow"><span></span> Bienvenido</p>
+        <h2>Iniciar sesión</h2>
+        <p class="login-muted">Ingresa tus datos de administrador para continuar.</p>
+        <% if (error) { %><div class="login-error" role="alert"><%= error %></div><% } %>
+        <form action="/admin/login" method="post" class="login-form">
+          <label for="email">Correo electrónico</label>
+          <input id="email" name="email" type="email" value="<%= email %>" placeholder="tu-correo@ejemplo.com" autocomplete="username" required />
+          <label for="password">Contraseña</label>
+          <input id="password" name="password" type="password" placeholder="Ingresa tu clave" autocomplete="current-password" required />
+          <button class="btn primary login-submit" type="submit">Entrar al panel <span>→</span></button>
+        </form>
+        <p class="login-note">Acceso exclusivo para la administración de Pequeña Gatita.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

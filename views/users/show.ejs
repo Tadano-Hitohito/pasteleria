@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title><%= title %></title>
+    <link rel="icon" href="/images/bochiicon.jpg" type="image/jpeg" />
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body class="container">
+    <header class="header">
+      <h1><%= title %></h1>
+      <p class="subtitle">Lista de usuarios registrados</p>
+    </header>
+
+    <main>
+      <div class="card">
+        <% if (users && users.length) { %>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Email</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% users.forEach(function(u) { %>
+                <tr>
+                  <td><%= u.id %></td>
+                  <td><%= u.name %></td>
+                  <td><%= u.email %></td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        <% } else { %>
+          <p>No hay registros todavía.</p>
+        <% } %>
+      </div>
+
+      <p class="mt-1"><a href="/users">← Crear nuevo usuario</a></p>
+    </main>
+
+    <footer class="footer">
+      <a href="/">← Volver al inicio</a>
+    </footer>
+  </body>
+</html>

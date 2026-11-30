@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= title %> | Pequeña Gatita</title>
+  <link rel="icon" href="/images/bochiicon.jpg" type="image/jpeg" />
+  <link rel="stylesheet" href="/stylesheets/style.css" />
+</head>
+<body class="module-page">
+  <div class="inventory-layout">
+    <%- include('../partials/inventory-nav') %>
+    <main class="module-content">
+      <div class="module-topbar"><div><p class="eyebrow"><span></span> Almacén</p><h1>Materiales</h1><p class="module-muted">Controla materias primas, vencimientos y proveedores.</p></div><a class="btn primary" href="/materiales/nuevo">+ Nuevo material</a></div>
+      <section class="module-panel"><div class="panel-heading"><h2>Inventario de materiales</h2><span class="panel-count"><%= materiales.length %> registrados</span></div>
+        <div class="table-wrap"><table class="table"><thead><tr><th>Material</th><th>Presentación</th><th>Stock</th><th>Mínimo</th><th>Distribuidor</th><th>Vencimiento</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
+          <% materiales.forEach(function(material) { const stock = Number(material.stock_actual ?? material.stock); const minimo = Number(material.stock_minimo ?? material.minimo); const estadoStock = stock <= 0 ? 'Agotado' : stock <= minimo ? 'Bajo' : 'Disponible'; %><tr><td><strong><%= material.nombre %></strong></td><td><%= material.presentacion || '-' %></td><td><%= stock %> <%= material.unidad_medida || material.unidad %></td><td><%= minimo %></td><td><%= material.distribuidor %></td><td><%= material.fecha_vencimiento || material.vencimiento || '-' %></td><td><span class="badge <%= estadoStock === 'Disponible' ? 'badge-success' : 'badge-danger' %>"><%= estadoStock %></span></td><td class="product-actions"><a class="row-action" href="/materiales/editar/<%= material.id %>" aria-label="Editar material">✎</a><form action="/materiales/eliminar/<%= material.id %>" method="post" onsubmit="return confirm('¿Eliminar este material?');"><button class="row-action delete-action" type="submit" aria-label="Eliminar material">×</button></form></td></tr><% }); %>
+        </tbody></table></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

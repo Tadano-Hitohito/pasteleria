@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= title %> | Pequeña Gatita</title>
+  <link rel="icon" href="/images/bochiicon.jpg" type="image/jpeg" />
+  <link rel="stylesheet" href="/stylesheets/style.css" />
+</head>
+<body class="module-page">
+  <div class="inventory-layout">
+    <%- include('../partials/inventory-nav') %>
+    <main class="module-content">
+      <div class="module-topbar">
+        <div>
+          <p class="eyebrow"><span></span> Análisis del negocio</p>
+          <h1>Reportes</h1>
+          <p class="module-muted">Mide las ventas y descubre qué hace especial a tu pastelería.</p>
+        </div>
+      </div>
+      <section class="report-highlight">
+        <div><p class="eyebrow">Producto estrella</p><h2><%= reporte.productoEstrella %></h2><p>El pastel con mayor volumen de ventas.</p></div>
+        <strong><%= reporte.unidadesVendidas %><small> unidades vendidas</small></strong>
+      </section>
+      <section class="report-grid">
+        <article class="module-panel">
+          <div class="panel-heading"><h2>Ventas por mes</h2></div>
+          <div class="bar-chart">
+            <% const maxVentasMes = Math.max(...reporte.ventasPorMes.map(function(item) { return Number(item.ventas); }), 1); %>
+            <% reporte.ventasPorMes.forEach(function(item) { %>
+              <div class="bar-item"><div class="bar-track"><span style="height: <%= Number(item.ventas) / maxVentasMes * 100 %>%"></span></div><strong><%= item.ventas %></strong><small><%= item.mes %></small></div>
+            <% }); %>
+          </div>
+        </article>
+        <article class="module-panel">
+          <div class="panel-heading"><h2>Productos más vendidos</h2></div>
+          <div class="ranking-list">
+            <% reporte.productos.forEach(function(producto, index) { %>
+              <div class="ranking-item"><span class="ranking-number">0<%= index + 1 %></span><div><strong><%= producto.nombre %></strong><div class="progress"><span style="--progress: <%= producto.porcentaje %>"></span></div></div><b><%= producto.unidades %></b></div>
+            <% }); %>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

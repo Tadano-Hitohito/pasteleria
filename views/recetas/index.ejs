@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= title %> | Pequeña Gatita</title>
+  <link rel="icon" href="/images/bochiicon.jpg" type="image/jpeg" />
+  <link rel="stylesheet" href="/stylesheets/style.css" />
+</head>
+<body class="module-page">
+  <div class="inventory-layout">
+    <%- include('../partials/inventory-nav') %>
+    <main class="module-content">
+      <div class="module-topbar">
+        <div>
+          <p class="eyebrow"><span></span> Producción</p>
+          <h1>Recetas</h1>
+          <p class="module-muted">Cada producto puede tener una receta, que puedes modificar cuando sea necesario.</p>
+        </div>
+        <a class="btn primary" href="/recetas/nueva">+ Nueva receta</a>
+      </div>
+      <section class="recipe-grid">
+        <% recetas.forEach(function(receta) { %>
+          <article class="recipe-card">
+            <header class="recipe-card-header">
+              <div>
+                <span class="recipe-kicker"><%= receta.nombre %></span>
+                <h2><%= receta.producto %></h2>
+                <p><%= receta.descripcion %></p>
+              </div>
+              <span class="recipe-count"><%= receta.materiales.length %> insumos</span>
+            </header>
+            <div class="recipe-ingredients">
+              <% if (receta.materiales.length) { %>
+                <div class="recipe-label"><span>Materiales necesarios</span><span>Cantidad</span></div>
+                <% receta.materiales.forEach(function(material) { %>
+                  <div class="recipe-ingredient">
+                    <span class="ingredient-name"><i>✦</i><%= material.material %></span>
+                    <strong><%= material.cantidad_necesaria %> <small><%= material.unidad_medida %></small></strong>
+                    <form action="/recetas/eliminar/<%= material.detalle_id %>" method="post" onsubmit="return confirm('¿Eliminar este ingrediente de la receta?');">
+                      <button class="recipe-delete" type="submit" aria-label="Eliminar ingrediente">×</button>
+                    </form>
+                  </div>
+                <% }); %>
+              <% } else { %>
+                <p>Esta receta todavía no tiene ingredientes. Edítala para agregarlos.</p>
+              <% } %>
+              <a class="btn" href="/recetas/editar/<%= receta.id %>">Editar receta</a>
+            </div>
+          </article>
+        <% }); %>
+        <% if (!recetas.length) { %>
+          <article class="module-panel empty-recipe">
+            <h2>Aún no hay recetas configuradas</h2>
+            <p>Agrega ingredientes para que las ventas puedan descontar el inventario automáticamente.</p>
+            <a class="btn primary" href="/recetas/nueva">Crear primera receta</a>
+          </article>
+        <% } %>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

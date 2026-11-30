@@ -1,0 +1,59 @@
+<div
+  class="assistant-chat"
+  data-assistant-widget
+  data-endpoint="/api/chat"
+  data-assistant-name="Neko Assistant"
+  data-assistant-mode="<%= assistantMode %>"
+  data-welcome="¡Hola! Soy Neko Assistant, tu neko asistente de Pequeña Gatita. Puedo ayudarte con productos, inventario, recetas y ventas. ¿Qué revisamos primero? UwU"
+>
+  <button
+    class="assistant-chat-toggle"
+    type="button"
+    data-chat-toggle
+    aria-expanded="false"
+    aria-controls="assistant-chat-panel"
+  >
+    <img class="assistant-chat-toggle-icon" src="/images/asistente2.jpg" alt="" aria-hidden="true" />
+    <span>Asistente</span>
+    <span class="assistant-chat-toggle-dot" aria-hidden="true"></span>
+  </button>
+  <section
+    class="assistant-chat-panel"
+    id="assistant-chat-panel"
+    data-chat-panel
+    role="dialog"
+    aria-label="Neko Assistant"
+    hidden
+  >
+    <header class="assistant-chat-header">
+      <img src="/images/asistente2.jpg" alt="" />
+      <div>
+        <strong data-assistant-title>Neko Assistant</strong>
+        <span data-assistant-status>
+          <i></i><%= assistantMode === 'gemini' ? 'Asistente IA disponible' : 'Modo local disponible' %>
+        </span>
+      </div>
+      <button class="assistant-chat-close" type="button" data-chat-close aria-label="Cerrar asistente">×</button>
+    </header>
+    <div class="assistant-chat-messages" data-chat-messages aria-live="polite" aria-relevant="additions"></div>
+    <div class="assistant-chat-suggestions" aria-label="Consultas sugeridas">
+      <button type="button" data-chat-suggestion="¿Qué materiales están bajos de inventario?">Inventario bajo</button>
+      <button type="button" data-chat-suggestion="¿Qué recetas tenemos?">Ver recetas</button>
+      <button type="button" data-chat-suggestion="Dame el resumen de ventas">Resumen de ventas</button>
+    </div>
+    <form class="assistant-chat-composer" data-chat-form>
+      <input
+        type="text"
+        data-chat-input
+        maxlength="4000"
+        autocomplete="off"
+        aria-label="Escribe tu mensaje"
+        placeholder="Pregúntame sobre tu pastelería..."
+        required
+      />
+      <button type="submit" data-chat-submit aria-label="Enviar mensaje">↑</button>
+    </form>
+    <p class="assistant-chat-note">Consulta inteligente para Pequeña Gatita</p>
+  </section>
+</div>
+<script src="/javascripts/assistant-widget.js" defer></script>

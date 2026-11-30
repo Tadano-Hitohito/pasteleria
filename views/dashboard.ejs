@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= title %> | Pequeña Gatita</title>
+  <link rel="icon" href="/images/bochiicon.jpg" type="image/jpeg" />
+  <link rel="stylesheet" href="/stylesheets/style.css" />
+</head>
+<body class="module-page dashboard-page">
+  <div class="inventory-layout">
+    <%- include('partials/inventory-nav') %>
+    <main class="module-content dashboard-content">
+      <div class="dashboard-decorations" aria-hidden="true"><span class="dashboard-decor dashboard-leaf dashboard-leaf-one">❧</span><span class="dashboard-decor dashboard-leaf dashboard-leaf-two">❧</span><span class="dashboard-decor dashboard-leaf dashboard-leaf-three">❧</span><span class="dashboard-decor dashboard-leaf dashboard-leaf-four">❧</span><span class="dashboard-decor dashboard-spark dashboard-spark-one">✦</span><span class="dashboard-decor dashboard-spark dashboard-spark-two">✧</span><span class="dashboard-decor dashboard-spark dashboard-spark-three">✦</span><span class="dashboard-decor dashboard-pastry dashboard-pastry-one">🍰</span><span class="dashboard-decor dashboard-pastry dashboard-pastry-two">🧁</span><span class="dashboard-decor dashboard-pastry dashboard-pastry-three">♨</span><span class="dashboard-decor dashboard-pastry dashboard-pastry-four">🍰</span><span class="dashboard-decor dashboard-pastry dashboard-pastry-five">🧁</span><span class="dashboard-decor dashboard-pastry dashboard-pastry-six">🍰</span><span class="dashboard-decor dashboard-pastry dashboard-pastry-seven">♨</span><span class="dashboard-decor dashboard-pastry dashboard-pastry-eight">🧁</span><span class="dashboard-decor dashboard-pastry dashboard-pastry-nine">🍰</span><span class="dashboard-decor dashboard-pastry dashboard-pastry-ten">♨</span><span class="dashboard-decor dashboard-pastry dashboard-pastry-eleven">🧁</span><span class="dashboard-decor dashboard-pastry dashboard-pastry-twelve">🍰</span><span class="dashboard-decor dashboard-pastry dashboard-pastry-thirteen">🧁</span><span class="dashboard-decor dashboard-pastry dashboard-pastry-fourteen">🍰</span><span class="dashboard-decor dashboard-dot dashboard-dot-one"></span><span class="dashboard-decor dashboard-dot dashboard-dot-two"></span><span class="dashboard-decor dashboard-dot dashboard-dot-three"></span></div>
+      <header class="dashboard-header">
+        <div><p class="eyebrow"><span></span> Panel de control</p><h1>Buenos días, Pequeña Gatita</h1><p class="module-muted">Todo lo importante de tu pastelería, en un solo lugar.</p></div>
+        <div class="dashboard-tools"><label class="dashboard-search"><span>⌕</span><input type="search" placeholder="Buscar en el inventario..." /></label><button class="tool-button" type="button" aria-label="Notificaciones">♡</button><img class="user-avatar-image" src="/images/nam.jpg" alt="Perfil del administrador" /></div>
+      </header>
+
+      <section class="dashboard-grid analytics-grid">
+        <article class="dashboard-card"><span class="analytics-icon">$</span><small>Ingresos totales</small><strong>$<%= resumen.ingresosMes.toLocaleString('es-MX') %></strong><span class="trend">↗ 18% este mes</span></article>
+        <article class="dashboard-card"><span class="analytics-icon">▤</span><small>Pedidos recibidos</small><strong><%= resumen.pedidos %></strong><span class="trend">↗ 12% este mes</span></article>
+        <article class="dashboard-card"><span class="analytics-icon">✿</span><small>En producción</small><strong><%= resumen.produccion %></strong><span class="trend neutral">En el horno hoy</span></article>
+        <article class="dashboard-card"><span class="analytics-icon">♡</span><small>Nuevos clientes</small><strong><%= resumen.clientes %></strong><span class="trend">↗ 8% este mes</span></article>
+      </section>
+
+      <section class="dashboard-main-grid">
+        <div class="dashboard-column dashboard-column-wide">
+          <article class="module-panel revenue-panel"><div class="panel-heading"><div><p class="eyebrow"><span></span> Rendimiento</p><h2>Resumen de ingresos</h2></div><select class="period-select"><option>Últimos 6 meses</option><option>Este año</option></select></div><div class="revenue-total">$18,450 <span>+18.4%</span></div><div class="line-chart"><div class="chart-lines"><i></i><i></i><i></i><i></i></div><svg viewBox="0 0 600 160" preserveAspectRatio="none" aria-label="Gráfica de ingresos"><polyline points="0,125 100,95 200,112 300,60 400,82 500,34 600,50" fill="none" stroke="#d6336c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><polyline points="0,125 100,95 200,112 300,60 400,82 500,34 600,50 600,160 0,160" fill="url(#chart-fill)" stroke="none" /><defs><linearGradient id="chart-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d6336c" stop-opacity=".18" /><stop offset="1" stop-color="#d6336c" stop-opacity="0" /></linearGradient></defs></svg><div class="chart-labels"><% revenue.forEach(function(item) { %><span><%= item.mes %></span><% }); %></div></div></article>
+          <article class="module-panel"><div class="panel-heading"><div><p class="eyebrow"><span></span> Preferidos</p><h2>Productos estrella</h2></div><a class="text-link" href="/productos">Ver catálogo →</a></div><div class="top-products-list"><% topProductos.forEach(function(producto, index) { %><div class="top-product"><span class="product-rank">0<%= index + 1 %></span><img src="<%= producto.imagen %>" alt="<%= producto.nombre %>" /><div><strong><%= producto.nombre %></strong><small>Pastel artesanal</small></div><b><%= producto.ventas %> <small>ventas</small></b></div><% }); %></div></article>
+        </div>
+        <div class="dashboard-column">
+          <article class="module-panel"><div class="panel-heading"><div><p class="eyebrow"><span></span> Actividad</p><h2>Pedidos recientes</h2></div><a class="text-link" href="/ventas">Ver más →</a></div><div class="order-list"><% ventasRecientes.forEach(function(venta) { %><div class="order-item"><span class="order-dot"></span><div><strong><%= venta.cliente %></strong><small><%= venta.producto %></small></div><b>$<%= venta.total %></b></div><% }); %></div></article>
+          <article class="module-panel"><div class="panel-heading"><div><p class="eyebrow"><span></span> Almacén</p><h2>Inventario bajo</h2></div><a class="text-link" href="/materiales">Revisar →</a></div><div class="inventory-list"><% inventarioBajo.forEach(function(material) { %><div class="inventory-item"><span class="material-icon">▦</span><div><strong><%= material.nombre %></strong><small><%= material.stock %> disponibles</small></div><span class="badge badge-warning"><%= material.estado %></span></div><% }); %></div></article>
+        </div>
+      </section>
+
+      <section class="module-panel dashboard-suppliers"><div class="panel-heading"><div><p class="eyebrow"><span></span> Abastecimiento</p><h2>Proveedores</h2></div><a class="text-link" href="/materiales">Ver materiales →</a></div><div class="supplier-grid"><% distribuidores.forEach(function(distribuidor) { %><article class="supplier-card"><span class="supplier-icon">♧</span><div><strong><%= distribuidor.nombre %></strong><small><%= distribuidor.contacto || 'Contacto pendiente' %></small><small><%= distribuidor.telefono || distribuidor.email || 'Sin datos de contacto' %></small></div><b><%= distribuidor.materiales %><small> materiales</small></b></article><% }); %><% if (!distribuidores.length) { %><p class="module-muted">No hay proveedores registrados todavía.</p><% } %></div></section>
+
+      <section class="dashboard-bottom-grid">
+        <article class="module-panel schedule-panel"><div class="panel-heading"><div><p class="eyebrow"><span></span> Producción</p><h2>Agenda de hoy</h2></div><a class="text-link" href="/productos">Ver producción →</a></div><div class="schedule-list"><% produccion.forEach(function(item) { %><div class="schedule-item"><time><%= item.hora %></time><span class="schedule-line"></span><div><strong><%= item.tarea %></strong><small class="schedule-<%= item.estado.toLowerCase().replace(' ', '-') %>"><%= item.estado %></small></div></div><% }); %></div></article>
+        <article class="module-panel pickup-panel"><div class="panel-heading"><div><p class="eyebrow"><span></span> Entregas</p><h2>Pedidos de hoy</h2></div></div><div class="donut-wrap"><div class="donut-chart"><span>18<small>pedidos</small></span></div><div class="donut-legend"><span><i class="legend-pink"></i>Para recoger <b>11</b></span><span><i class="legend-yellow"></i>A domicilio <b>7</b></span></div></div></article>
+        <article class="highlights-card"><p class="eyebrow">Lo mejor del día</p><% const destacado = typeof productoDestacado === 'undefined' ? null : productoDestacado; %><% if (destacado && destacado.ventas > 0) { %><h2><%= destacado.nombre %></h2><p>Es el producto más vendido con <strong><%= destacado.ventas %> unidades</strong>.</p><% } else { %><h2>Tu esfuerzo<br /><em>se nota.</em></h2><p>Aún no hay ventas registradas para destacar un producto.</p><% } %><a class="highlight-button" href="/reportes">Ver reporte <span>→</span></a><span class="highlight-spark">✦</span></article>
+      </section>
+    </main>
+  </div>
+  <%- include('partials/assistant-chat') %>
+</body>
+</html>

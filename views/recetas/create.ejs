@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= title %> | Pequeña Gatita</title>
+  <link rel="icon" href="/images/bochiicon.jpg" type="image/jpeg" />
+  <link rel="stylesheet" href="/stylesheets/style.css" />
+</head>
+<body class="module-page">
+  <div class="inventory-layout">
+    <%- include('../partials/inventory-nav') %>
+    <main class="module-content">
+      <div class="module-topbar">
+        <div>
+          <p class="eyebrow"><span></span> Producción</p>
+          <h1><%= receta ? 'Editar receta' : 'Nueva receta' %></h1>
+          <p class="module-muted"><%= receta ? 'Actualiza los ingredientes y las cantidades.' : 'Define los ingredientes y las cantidades del producto.' %></p>
+        </div>
+      </div>
+      <section class="module-panel form-panel">
+        <% if (error) { %>
+          <%- include('../partials/alert-card', { type: 'error', title: 'No se pudo guardar la receta', message: error }) %>
+        <% } %>
+        <% if (!receta && !productos.length) { %>
+          <%- include('../partials/alert-card', { type: 'warning', title: 'No hay productos disponibles', message: 'Todos los productos activos ya tienen una receta. Puedes modificarlas desde el listado.' }) %>
+          <a class="btn" href="/recetas">Volver a recetas</a>
+        <% } else { %>
+          <form action="<%= receta ? `/recetas/editar/${receta.id}` : '/recetas/nueva' %>" method="post">
+            <% if (receta) { %>
+              <p><strong>Producto:</strong> <%= receta.producto %></p>
+            <% } else { %>
+              <div class="form-grid">
+                <label>Producto
+                  <select name="productoId" required>
+                    <option value="">Selecciona un producto</option>
+                    <% productos.forEach(function(producto) { %>
+                      <option value="<%= producto.id %>" <%= String(formValues.productoId) === String(producto.id) ? 'selected' : '' %>><%= producto.nombre %></option>
+                    <% }); %>
+                  </select>
+                </label>
+                <label>Nombre de la receta
+                  <input name="nombre" type="text" value="<%= formValues.nombre %>" placeholder="Ej. Pastel familiar de fresas" required />
+                </label>
+              </div>
+            <% } %>
+            <% if (receta) { %>
+              <label>Nombre de la receta
+                <input name="nombre" type="text" value="<%= formValues.nombre %>" placeholder="Ej. Pastel familiar de fresas" required />
+              </label>
+            <% } %>
+            <label>Descripción de la receta
+              <textarea name="descripcion" rows="3" placeholder="Describe el sabor, tamaño, relleno o preparación..."><%= formValues.descripcion %></textarea>
+            </label>
+            <div id="recipe-ingredients">
+              <% formValues.ingredientes.forEach(function(ingrediente) { %>
+                <div class="recipe-entry">
+                  <div class="form-grid">
+                    <label>Material / ingrediente
+                      <select name="materialIds" required>
+                        <option value="">Selecciona un material</option>
+                        <% materiales.forEach(function(material) { %>
+                          <option value="<%= material.id %>" <%= String(ingrediente.materialId) === String(material.id) ? 'selected' : '' %>><%= material.nombre %> (<%= material.unidad_medida %>)</option>
+                        <% }); %>
+                      </select>
+                    </label>
+                    <label>Cantidad necesaria
+                      <input name="cantidades" type="number" min="0.001" step="0.001" value="<%= ingrediente.cantidad %>" placeholder="Ej. 0.250" required />
+                    </label>
+                    <button class="btn remove-ingredient" type="button" aria-label="Quitar ingrediente">Quitar</button>
+                  </div>
+                </div>
+              <% }); %>
+            </div>
+            <button class="btn" type="button" id="add-ingredient">+ Agregar otro ingrediente</button>
+            <div class="form-actions">
+              <a class="btn" href="/recetas">Cancelar</a>
+              <button class="btn primary" type="submit"><%= receta ? 'Guardar cambios' : 'Crear receta' %></button>
+            </div>
+          </form>
+        <% } %>
+      </section>
+    </main>
+  </div>
+  <% if (receta || productos.length) { %>
+    <script>
+      const ingredients = document.getElementById('recipe-ingredients');
+      document.getElementById('add-ingredient').addEventListener('click', () => {
+        const clone = ingredients.querySelector('.recipe-entry').cloneNode(true);
+        clone.querySelectorAll('select, input').forEach((field) => { field.value = ''; });
+        ingredients.appendChild(clone);
+      });
+      ingredients.addEventListener('click', (event) => {
+        if (event.target.matches('.remove-ingredient')) {
+          const entry = event.target.closest('.recipe-entry');
+          if (ingredients.querySelectorAll('.recipe-entry').length > 1) {
+            entry.remove();
+          } else {
+            entry.querySelectorAll('select, input').forEach((field) => { field.value = ''; });
+          }
+        }
+      });
+    </script>
+  <% } %>
+</body>
+</html>
